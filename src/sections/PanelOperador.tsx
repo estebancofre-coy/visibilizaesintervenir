@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
   agregarOrganizacion, eliminarOrganizacion, leerLog, registrarLog,
-  USUARIOS_DEMO, validarOrganizacion, COMUNAS, TIPOS,
+  USUARIOS_DEMO, validarOrganizacion, validarFicha, COMUNAS, TIPOS,
   type Organizacion, type UsuarioDemo,
 } from '@/data/organizaciones';
 import { CheckCircle2, LogOut, Trash2 } from 'lucide-react';
@@ -30,6 +30,7 @@ export function PanelOperador({ abierto, onCerrar, organizaciones, onCambio }: P
   // Formulario nueva ficha
   const [form, setForm] = useState({ nombre: '', comuna: '', tipo: '', direccion: '', telefono: '', email: '', horario: '', descripcion: '', accesibilidad: '', lat: '-45.5712', lng: '-72.0685' });
   const [mensaje, setMensaje] = useState('');
+  const [errores, setErrores] = useState<string[]>([]);
 
   const login = (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,7 +61,17 @@ export function PanelOperador({ abierto, onCerrar, organizaciones, onCambio }: P
 
   const subirFicha = (e: React.FormEvent) => {
     e.preventDefault();
-    onCambio(agregarOrganizacion({ ...form, lat: parseFloat(form.lat), lng: parseFloat(form.lng) }));
+    const ficha = {
+      ...form,
+      nombre: form.nombre.trim(), direccion: form.direccion.trim(), telefono: form.telefono.trim(),
+      email: form.email.trim(), horario: form.horario.trim(), descripcion: form.descripcion.trim(),
+      accesibilidad: form.accesibilidad.trim(),
+      lat: parseFloat(form.lat.replace(',', '.')), lng: parseFloat(form.lng.replace(',', '.')),
+    };
+    const errores = validarFicha(ficha);
+    setErrores(errores);
+    if (errores.length) { setMensaje(''); return; }
+    onCambio(agregarOrganizacion(ficha));
     registrarLog(usuario?.nombre || '?', `Subió nueva ficha: ${form.nombre}`);
     setMensaje('Ficha enviada. Queda "En revisión" hasta que el equipo docente la valide.');
     setForm({ nombre: '', comuna: '', tipo: '', direccion: '', telefono: '', email: '', horario: '', descripcion: '', accesibilidad: '', lat: '-45.5712', lng: '-72.0685' });
@@ -166,13 +177,18 @@ export function PanelOperador({ abierto, onCerrar, organizaciones, onCambio }: P
                   <div><label className="text-sm font-medium" htmlFor="nf-hor">Horario</label>
                     <Input id="nf-hor" value={form.horario} onChange={e => setForm({ ...form, horario: e.target.value })} /></div>
                   <div><label className="text-sm font-medium" htmlFor="nf-lat">Latitud *</label>
-                    <Input id="nf-lat" required type="number" step="any" value={form.lat} onChange={e => setForm({ ...form, lat: e.target.value })} /></div>
+                    <Input id="nf-lat" required type="text" inputMode="decimal" value={form.lat} onChange={e => setForm({ ...form, lat: e.target.value })} /></div>
                   <div><label className="text-sm font-medium" htmlFor="nf-lng">Longitud *</label>
-                    <Input id="nf-lng" required type="number" step="any" value={form.lng} onChange={e => setForm({ ...form, lng: e.target.value })} /></div>
+                    <Input id="nf-lng" required type="text" inputMode="decimal" value={form.lng} onChange={e => setForm({ ...form, lng: e.target.value })} /></div>
                   <div className="sm:col-span-2"><label className="text-sm font-medium" htmlFor="nf-desc">Descripción *</label>
                     <Textarea id="nf-desc" required rows={3} value={form.descripcion} onChange={e => setForm({ ...form, descripcion: e.target.value })} /></div>
                   <div className="sm:col-span-2"><label className="text-sm font-medium" htmlFor="nf-acc">Accesibilidad de la sede</label>
                     <Textarea id="nf-acc" rows={2} value={form.accesibilidad} onChange={e => setForm({ ...form, accesibilidad: e.target.value })} /></div>
+                  {errores.length > 0 && (
+                    <ul role="alert" className="sm:col-span-2 text-sm text-destructive list-disc pl-5">
+                      {errores.map(er => <li key={er}>{er}</li>)}
+                    </ul>
+                  )}
                   <div className="sm:col-span-2 flex items-center gap-3">
                     <Button type="submit">Enviar ficha a validación</Button>
                     {mensaje && <p role="status" className="text-sm text-secondary">{mensaje}</p>}

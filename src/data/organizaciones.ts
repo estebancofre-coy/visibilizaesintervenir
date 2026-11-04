@@ -246,6 +246,28 @@ export function guardarOrganizaciones(orgs: Organizacion[]): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(orgs));
 }
 
+export type FichaNueva = Omit<Organizacion, 'id' | 'estado' | 'cohorte'>;
+
+const normalizar = (s: string) => s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+
+// Región de Aysén aproximada: lat -43.6 a -49.2, lng -76 a -71
+export function validarFicha(f: FichaNueva, existentes: Organizacion[] = cargarOrganizaciones()): string[] {
+  const errores: string[] = [];
+  if (!f.nombre.trim()) errores.push('Indica el nombre de la organización.');
+  if (!f.comuna) errores.push('Selecciona una comuna.');
+  if (!f.tipo) errores.push('Selecciona un tipo de organización.');
+  if (!f.direccion.trim()) errores.push('Indica la dirección.');
+  if (f.descripcion.trim().length < 20) errores.push('La descripción debe tener al menos 20 caracteres.');
+  if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) errores.push('El correo no tiene un formato válido.');
+  if (f.telefono.trim() && f.telefono.replace(/\D/g, '').length < 8) errores.push('El teléfono debe tener al menos 8 dígitos.');
+  if (!Number.isFinite(f.lat) || f.lat < -49.2 || f.lat > -43.6) errores.push('La latitud debe estar entre -49,2 y -43,6 (región de Aysén).');
+  if (!Number.isFinite(f.lng) || f.lng < -76 || f.lng > -71) errores.push('La longitud debe estar entre -76 y -71 (región de Aysén).');
+  if (f.nombre.trim() && existentes.some(o => normalizar(o.nombre) === normalizar(f.nombre) && normalizar(o.comuna) === normalizar(f.comuna))) {
+    errores.push('Ya existe una ficha con ese nombre en la misma comuna.');
+  }
+  return errores;
+}
+
 export function agregarOrganizacion(org: Omit<Organizacion, 'id' | 'estado' | 'cohorte'>): Organizacion[] {
   const orgs = cargarOrganizaciones();
   const nueva: Organizacion = { ...org, id: Math.max(0, ...orgs.map(o => o.id)) + 1, estado: 'pendiente', cohorte: '2026-II' };

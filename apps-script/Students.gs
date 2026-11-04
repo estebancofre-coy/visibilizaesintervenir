@@ -451,3 +451,55 @@ function studentEquals_(left, right) {
   }
   return mismatch === 0;
 }
+
+const STUDENT_BACKUP_KEEP = 14;
+const STUDENT_BACKUP_PREFIX = "Respaldo Estudiantes - ";
+
+function backupStudentData() {
+  const properties = PropertiesService.getScriptProperties();
+  const source = DriveApp.getFileById(studentSpreadsheet_().getId());
+  let folder = null;
+  const folderId = properties.getProperty("STUDENTS_BACKUP_FOLDER_ID");
+  if (folderId) {
+    try { folder = DriveApp.getFolderById(folderId); } catch (error) { folder = null; }
+  }
+  if (!folder) {
+    folder = DriveApp.createFolder("Respaldos Mapa de Inclusión (privado)");
+    properties.setProperty("STUDENTS_BACKUP_FOLDER_ID", folder.getId());
+  }
+  const stamp = Utilities.formatDate(new Date(), "America/Santiago", "yyyy-MM-dd HH:mm");
+  source.makeCopy(STUDENT_BACKUP_PREFIX + stamp, folder);
+  const copies = [];
+  const files = folder.getFiles();
+  while (files.hasNext()) {
+    const file = files.next();
+    if (file.getName().indexOf(STUDENT_BACKUP_PREFIX) === 0) copies.push(file);
+  }
+  copies.sort(function (a, b) { return b.getDateCreated().getTime() - a.getDateCreated().getTime(); });
+  copies.slice(STUDENT_BACKUP_KEEP).forEach(function (file) { file.setTrashed(true); });
+  return "Respaldo creado: " + stamp + ". Copias conservadas: " + Math.min(copies.length, STUDENT_BACKUP_KEEP) + ".";
+}
+
+function installStudentBackupTrigger() {
+  studentOwner_();
+  ScriptApp.getProjectTriggers().forEach(function (trigger) {
+    if (trigger.getHandlerFunction() === "backupStudentData") ScriptApp.deleteTrigger(trigger);
+  });
+  ScriptApp.newTrigger("backupStudentData").timeBased().everyDays(1).atHour(3).create();
+  return backupStudentData();
+}
+
+function setupStudentReviewValidation() {
+  studentOwner_();
+  return studentLock_(function () {
+    const sheet = studentSheet_(STUDENT_SHEETS.assignments, STUDENT_ASSIGNMENT_HEADERS);
+    const rows = Math.max(sheet.getMaxRows() - 1, 1);
+    const rule = SpreadsheetApp.newDataValidation()
+      .requireValueInList(STUDENT_PROGRESS_VALUES, true)
+      .setAllowInvalid(false)
+      .setHelpText("Completado cierra la ficha para el estudiante. Para reabrirla, cambia a En Proceso.")
+      .build();
+    sheet.getRange(2, 13, rows, 1).setDataValidation(rule);
+    return "Lista desplegable aplicada a Validación Info Orgs.";
+  });
+}

@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Contrast, Type, Menu, X } from 'lucide-react';
+import { Contrast, Type, Menu, X, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
 import { assetUrl } from '@/lib/assetUrl';
 import { appsScriptPortalUrl } from '@/lib/appsScriptPortal';
@@ -31,26 +31,27 @@ export function Header(p: Props) {
           <img src={assetUrl('assets/espora/espora-arbol-bosque.png')} alt="" className="h-11 w-11 shrink-0 object-contain" />
           <span className="leading-tight">
             <span className="block font-bold text-primary text-sm sm:text-base">Visibilizar es Intervenir</span>
-            <span className="block text-muted-foreground text-xs">Plataforma de Organizaciones Sociales · Aysén</span>
+            <span className="block xl:hidden text-muted-foreground text-xs">Plataforma de Organizaciones Sociales · Aysén</span>
           </span>
         </a>
 
-        <nav className="hidden xl:flex min-w-0 flex-wrap justify-end items-center gap-1 ml-auto" aria-label="Navegación principal">
+        <nav className="hidden xl:flex min-w-0 flex-nowrap justify-end items-center gap-0.5 ml-auto" aria-label="Navegación principal">
           {NAV.map(n => (
-            <Button key={n.ruta} variant={p.ruta === n.ruta ? 'secondary' : 'ghost'} size="sm"
+            <Button key={n.ruta} variant={p.ruta === n.ruta ? 'secondary' : 'ghost'} size="sm" className="px-2.5"
               aria-current={p.ruta === n.ruta ? 'page' : undefined}
               onClick={() => p.ir(n.ruta)}>{n.label}</Button>
           ))}
-          <Button size="sm" onClick={() => p.ir('#/estudiantes')} className="ml-2"
+          <Button size="sm" onClick={() => p.ir('#/estudiantes')} className="ml-2 px-2.5"
             aria-current={p.ruta === '#/estudiantes' ? 'page' : undefined}>Ingresar estudiantes</Button>
           {panelUrl && (
-            <Button size="sm" variant="ghost" asChild>
+            <Button size="sm" variant="ghost" className="px-2.5" asChild>
               <a href={panelUrl} target="_blank" rel="noopener noreferrer">
-                Panel docente<span className="sr-only"> (se abre en una pestaña nueva)</span>
+                Panel docente<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </Button>
           )}
-          <div className="flex items-center gap-1 ml-2 border-l pl-2" role="group" aria-label="Controles de accesibilidad">
+          <div className="flex shrink-0 items-center gap-1 ml-2 border-l pl-2" role="group" aria-label="Controles de accesibilidad">
             <Button variant={p.altoContraste ? 'default' : 'outline'} size="icon" onClick={p.toggleContraste}
               aria-pressed={p.altoContraste} title="Alto contraste" aria-label="Alternar alto contraste"><Contrast className="h-4 w-4" /></Button>
             <Button variant={p.textoGrande ? 'default' : 'outline'} size="icon" onClick={p.toggleTexto}
@@ -74,7 +75,8 @@ export function Header(p: Props) {
           {panelUrl && (
             <Button variant="outline" asChild>
               <a href={panelUrl} target="_blank" rel="noopener noreferrer" onClick={() => setAbierto(false)}>
-                Panel docente<span className="sr-only"> (se abre en una pestaña nueva)</span>
+                Panel docente<ExternalLink className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </Button>
           )}

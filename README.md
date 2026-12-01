@@ -47,7 +47,7 @@ npm start              # sirve todo en el puerto 3000
 
 ## Publicación en GitHub Pages
 
-Cada push a `main` ejecuta el flujo de GitHub Actions y publica el frontend estático en https://estebancofre-coy.github.io/visibilizaesintervenir/. GitHub Pages no ejecuta Apps Script, Hono ni ofrece la base de datos MySQL. El enlace al portal Apps Script se configura con la variable pública de repositorio `VITE_APPS_SCRIPT_URL`; si no está configurada, la cartilla informa que solo guarda localmente.
+Cada push a `main` ejecuta el flujo de GitHub Actions y publica el frontend estático en https://visibilizar.espora-uaysen.cl/ (dominio personalizado de GitHub Pages; el sitio se sirve desde la raíz, `VITE_BASE_PATH=/`). Requiere un registro `CNAME visibilizar → estebancofre-coy.github.io` en Cloudflare (DNS only) y el dominio configurado en Settings → Pages. GitHub Pages no ejecuta Apps Script, Hono ni ofrece la base de datos MySQL. El enlace al portal Apps Script se configura con la variable pública de repositorio `VITE_APPS_SCRIPT_URL`; si no está configurada, la cartilla informa que solo guarda localmente.
 
 ### Configurar el almacenamiento privado de inspecciones
 

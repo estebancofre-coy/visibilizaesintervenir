@@ -16,7 +16,6 @@ interface Props {
 const NAV = [
   { ruta: '#/', label: 'Mapa de organizaciones' },
   { ruta: '#/programa', label: 'El curso' },
-  { ruta: '#/cartilla', label: 'Cartilla in situ' },
   { ruta: '#/observa', label: 'Observa Chile' },
   { ruta: '#/presentacion', label: 'Presentación' },
 ];

@@ -8,8 +8,7 @@ Mapa público de organizaciones de personas con discapacidad y neurodivergentes 
 
 - **Mapa interactivo** de 14 organizaciones en 9 comunas (Leaflet + OpenStreetMap), con filtros por comuna/tipo/búsqueda, tabla accesible alternativa y exportación CSV.
 - **El curso**: programa completo de la asignatura con unidades, evaluación y bibliografía.
-- **Presentación**: deck de 12 diapositivas navegable por teclado para la primera clase.
-- **Cartilla in situ**: instrumento de diagnóstico de barreras por agrupación (RAE 2).
+- **Presentación**: deck para público general sobre el sitio y el trabajo realizado, navegable por teclado y con modo pantalla completa; las cifras se calculan con las fichas publicadas.
 - **Observa Chile**: marco legal y guía de campo nacional (Ley 20.422 / OGUC), con cartilla para edificios y eventos, evidencia fotográfica, puntaje automático y descarga de informe PDF. Cuando se despliega Apps Script y se configura su URL, el portal guarda respuestas y fotos en una hoja y carpeta privadas de Google Drive.
 - **Panel docente**: botón del encabezado que abre `?portal=docentes` en Apps Script (clave docente propia, revisión, validación, reapertura y exportación de fichas A1–A18). Solo aparece si `VITE_APPS_SCRIPT_URL` está configurada.
 - **Ingreso de estudiantes**: portal de Apps Script con acceso compartido, identificación por listado del curso, organizaciones asignadas, avances y carga estandarizada A1–A18. Los borradores y envíos quedan en Sheets, no en el mapa público.

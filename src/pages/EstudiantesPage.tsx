@@ -1,15 +1,8 @@
 import { assetUrl } from '@/lib/assetUrl';
+import { appsScriptPortalUrl } from '@/lib/appsScriptPortal';
 
 export function EstudiantesPage() {
-  const configuredUrl = import.meta.env.VITE_APPS_SCRIPT_URL?.trim();
-  let portalUrl: string | undefined;
-  if (configuredUrl && URL.canParse(configuredUrl)) {
-    const url = new URL(configuredUrl);
-    if (url.protocol === 'https:' && url.hostname === 'script.google.com' && url.pathname.endsWith('/exec')) {
-      url.searchParams.set('portal', 'estudiantes');
-      portalUrl = url.toString();
-    }
-  }
+  const portalUrl = appsScriptPortalUrl('estudiantes');
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-16 sm:py-24">

@@ -246,46 +246,5 @@ export function guardarOrganizaciones(orgs: Organizacion[]): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(orgs));
 }
 
-export function agregarOrganizacion(org: Omit<Organizacion, 'id' | 'estado' | 'cohorte'>): Organizacion[] {
-  const orgs = cargarOrganizaciones();
-  const nueva: Organizacion = { ...org, id: Math.max(0, ...orgs.map(o => o.id)) + 1, estado: 'pendiente', cohorte: '2026-II' };
-  orgs.push(nueva);
-  guardarOrganizaciones(orgs);
-  return orgs;
-}
-
-export function validarOrganizacion(id: number): Organizacion[] {
-  const orgs = cargarOrganizaciones().map(o => o.id === id ? { ...o, estado: 'activa' as const } : o);
-  guardarOrganizaciones(orgs);
-  return orgs;
-}
-
-export function eliminarOrganizacion(id: number): Organizacion[] {
-  const orgs = cargarOrganizaciones().filter(o => o.id !== id);
-  guardarOrganizaciones(orgs);
-  return orgs;
-}
-
-export interface UsuarioDemo { email: string; nombre: string; rol: 'admin' | 'operador' | 'estudiante'; password: string; }
-
-export const USUARIOS_DEMO: UsuarioDemo[] = [
-  { email: 'esteban.cofre@uaysen.cl', nombre: 'Esteban Cofré', rol: 'admin', password: 'password123' },
-  { email: 'romina.barria@uaysen.cl', nombre: 'Romina Barría', rol: 'operador', password: 'password123' },
-  { email: 'estudiante@uaysen.cl', nombre: 'Estudiante Demo', rol: 'estudiante', password: 'password123' },
-];
-
-export interface LogEntry { fecha: string; usuario: string; accion: string; }
-const LOG_KEY = 'aysen_log_v1';
-
-export function registrarLog(usuario: string, accion: string): void {
-  const log: LogEntry[] = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
-  log.unshift({ fecha: new Date().toLocaleString('es-CL'), usuario, accion });
-  localStorage.setItem(LOG_KEY, JSON.stringify(log.slice(0, 100)));
-}
-
-export function leerLog(): LogEntry[] {
-  return JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
-}
-
 export const COMUNAS = [...new Set(ORGANIZACIONES_BASE.map(o => o.comuna))].sort();
 export const TIPOS = [...new Set(ORGANIZACIONES_BASE.map(o => o.tipo))].sort();

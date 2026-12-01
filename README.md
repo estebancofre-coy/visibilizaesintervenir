@@ -8,10 +8,9 @@ Mapa público de organizaciones de personas con discapacidad y neurodivergentes 
 
 - **Mapa interactivo** de 14 organizaciones en 9 comunas (Leaflet + OpenStreetMap), con filtros por comuna/tipo/búsqueda, tabla accesible alternativa y exportación CSV.
 - **El curso**: programa completo de la asignatura con unidades, evaluación y bibliografía.
-- **Presentación**: deck de 12 diapositivas navegable por teclado para la primera clase.
-- **Cartilla in situ**: instrumento de diagnóstico de barreras por agrupación (RAE 2).
+- **Presentación**: deck para público general sobre el sitio y el trabajo realizado, navegable por teclado y con modo pantalla completa; las cifras se calculan con las fichas publicadas.
 - **Observa Chile**: marco legal y guía de campo nacional (Ley 20.422 / OGUC), con cartilla para edificios y eventos, evidencia fotográfica, puntaje automático y descarga de informe PDF. Cuando se despliega Apps Script y se configura su URL, el portal guarda respuestas y fotos en una hoja y carpeta privadas de Google Drive.
-- **Panel de gestión**: validación de fichas, subida de nuevas organizaciones y registro de actividad (cuentas demo, datos en localStorage del navegador).
+- **Panel docente**: botón del encabezado que abre `?portal=docentes` en Apps Script (clave docente propia, revisión, validación, reapertura y exportación de fichas A1–A18). Solo aparece si `VITE_APPS_SCRIPT_URL` está configurada.
 - **Ingreso de estudiantes**: portal de Apps Script con acceso compartido, identificación por listado del curso, organizaciones asignadas, avances y carga estandarizada A1–A18. Los borradores y envíos quedan en Sheets, no en el mapa público.
 
 ## Accesibilidad
@@ -47,7 +46,7 @@ npm start              # sirve todo en el puerto 3000
 
 ## Publicación en GitHub Pages
 
-Cada push a `main` ejecuta el flujo de GitHub Actions y publica el frontend estático en https://estebancofre-coy.github.io/mapadeinclusion/. GitHub Pages no ejecuta Apps Script, Hono ni ofrece la base de datos MySQL. El enlace al portal Apps Script se configura con la variable pública de repositorio `VITE_APPS_SCRIPT_URL`; si no está configurada, la cartilla informa que solo guarda localmente.
+Cada push a `main` ejecuta el flujo de GitHub Actions y publica el frontend estático en https://visibilizar.espora-uaysen.org/ (dominio personalizado de GitHub Pages; el sitio se sirve desde la raíz, `VITE_BASE_PATH=/`). Requiere un registro `CNAME visibilizar → estebancofre-coy.github.io` en Cloudflare (DNS only) y el dominio configurado en Settings → Pages. GitHub Pages no ejecuta Apps Script, Hono ni ofrece la base de datos MySQL. El enlace al portal Apps Script se configura con la variable pública de repositorio `VITE_APPS_SCRIPT_URL`; si no está configurada, la cartilla informa que solo guarda localmente.
 
 ### Configurar el almacenamiento privado de inspecciones
 
@@ -69,7 +68,10 @@ El portal se sirve directamente desde Apps Script con `?portal=estudiantes`; no 
 4. Ejecuta `importStudentWorkbook`. Importa **Resumen por Estudiante** y **Gestión de Avances**: el libro facilitado contiene 12 estudiantes y 35 organizaciones, con siete etapas de avance. Preserva los estados previos, incluido **No Aplica**, y la bitácora; no importa teléfonos ni correos al portal. Rechaza discrepancias o una reimportación que sobrescribiría trabajo existente.
 5. Define la propiedad temporal `STUDENTS_INITIAL_PASSWORD` con la contraseña compartida acordada por el curso. Ejecuta `configureStudentAccess`: configura el usuario **Estudiantes**, guarda un derivado PBKDF2 con sal, borra la propiedad temporal y revoca sesiones anteriores. La contraseña no debe incluirse en archivos, variables `VITE_*`, el repositorio ni la hoja de cálculo.
 6. En **Implementar → Gestionar implementaciones → Editar**, elige **Nueva versión** y actualiza la aplicación web existente. Debe ejecutarse como la cuenta propietaria, con acceso público al portal de ingreso; la hoja y la carpeta permanecen privadas. Autoriza los permisos actualizados.
-7. La variable de Actions `VITE_APPS_SCRIPT_URL` debe contener la URL `/exec` del despliegue. El sitio agrega `?portal=estudiantes` al enlace. Publica los cambios del frontend para que aparezca **Ingresar estudiantes**.
+7. Respaldo y revisión docente (cuenta propietaria, desde el editor): ejecuta `installStudentBackupTrigger` (autoriza el nuevo permiso de triggers; crea una copia diaria ~03:00 en una carpeta privada de Drive y conserva las últimas 14) y `setupStudentReviewValidation` (lista desplegable en **Validación Info Orgs**). Para cerrar una ficha, el equipo docente marca **Completado**; para reabrirla, **En Proceso**. `backupStudentData` puede ejecutarse a mano antes de cambios masivos.
+8. Panel docente (`?portal=docentes`): agrega `Teacher.gs` y el archivo HTML `Teacher`, actualiza `Code.gs` y publica una nueva versión. Define la propiedad temporal `TEACHER_INITIAL_PASSWORD` (mínimo 12 caracteres, distinta de la de estudiantes) y ejecuta `configureTeacherAccess`: guarda un derivado PBKDF2, borra la propiedad y revoca sesiones. El panel lista las organizaciones con su estado, muestra la última ficha A1–A18, permite **Validar** (solo fichas «En revisión») o **Reabrir**, registra la acción en la bitácora y exporta CSV (validadas o todas). Las sesiones duran 2 horas y cinco fallos bloquean el acceso 15 minutos. Validar no publica nada en el mapa por sí solo (ver paso 10).
+9. La variable de Actions `VITE_APPS_SCRIPT_URL` debe contener la URL `/exec` del despliegue. El sitio agrega `?portal=estudiantes` al enlace. Publica los cambios del frontend para que aparezca **Ingresar estudiantes**.
+10. Publicar fichas validadas en el sitio: en el panel docente usa **Descargar JSON público (mapa)** (requiere publicar la nueva versión con `teacherPublicJson`). El archivo incluye solo fichas con **Validación Info Orgs = Completado** y únicamente campos públicos (A1–A3, A4 como «Tiene/No tiene», A5–A18); excluye el tipo de personería, nombres de estudiantes, bitácora y datos de contacto. Reemplaza `public/data/fichas.json` con ese archivo, haz commit y push a `main`: el sitio muestra la sección **Fichas sistematizadas**. Para retirar una ficha, reábrela (**Reabrir**) y repite el proceso. Los datos de contacto del mapa se muestran en un botón desplegable «+».
 
 El estudiante selecciona su nombre, abre una organización asignada y guarda un borrador o envía a revisión. Las opciones corresponden a A1–A18, con campos condicionales para «Otra», selección múltiple y un indicador separado **No informado**: no confunde ausencia de información con cero. Cada guardado añade una versión; se comprueba la asignación en el servidor, se rechazan ediciones simultáneas desactualizadas y los reintentos no duplican el envío. Las primeras cinco etapas son editables; la sexta se actualiza con el guardado y la séptima queda reservada a docencia. El equipo puede marcar **Validación Info Orgs** como **Completado** en la pestaña privada para cerrar una ficha; reabrirla requiere cambiar ese estado. Validar no publica automáticamente el contenido.
 
@@ -82,7 +84,7 @@ Para ejecutar las pruebas del portal sin acceder a Google ni a datos reales: `no
 ## Importante al self-hostear
 
 - **La base de datos de la plataforma Kimi no viaja con el código exportado.** Necesitas tu propia base MySQL (`DATABASE_URL` en `.env`) para usar el backend Hono/MySQL. El router MySQL de inspecciones no se monta en la API porque no incluye autenticación de lectura; usa Apps Script + Sheets + Drive para persistir inspecciones privadas.
-- **Las cuentas del panel de gestión son de demostración** (definidas en `src/data/organizaciones.ts`) y las fichas se guardan en localStorage del navegador. Para producción con datos reales, migra ese flujo a un backend con autenticación.
+- **El panel de gestión demo fue reemplazado** por el Panel docente de Apps Script; el sitio ya no incluye cuentas demo ni edición local de organizaciones. El mapa sigue leyendo `ORGANIZACIONES_BASE` (ver `src/data/organizaciones.ts`).
 - **Kimi login no está incluido** en el código exportado; requiere credenciales propias si se quiere OAuth.
 
 ## Equipo docente

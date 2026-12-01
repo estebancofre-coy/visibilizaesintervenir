@@ -6,6 +6,7 @@ const vm = require("node:vm");
 const { test } = require("node:test");
 
 const script = fs.readFileSync(path.join(__dirname, "..", "Students.gs"), "utf8");
+const teacherScript = fs.readFileSync(path.join(__dirname, "..", "Teacher.gs"), "utf8");
 const byteArray = (buffer) => [...buffer].map((byte) => byte > 127 ? byte - 256 : byte);
 const asBuffer = (bytes) => Buffer.from(bytes.map((byte) => (byte + 256) % 256));
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -60,6 +61,7 @@ function harness() {
       flush() {},
     },
     Utilities: {
+      formatDate: (date) => new Date(date).toISOString().slice(0, 16).replace("T", " "),
       getUuid: () => crypto.randomUUID(), DigestAlgorithm: { SHA_256: "sha256" }, Charset: { UTF_8: "utf8" },
       computeDigest: (_, value) => byteArray(crypto.createHash("sha256").update(value).digest()),
       computeHmacSha256Signature: (bytes, key) => byteArray(crypto.createHmac("sha256", asBuffer(key)).update(asBuffer(bytes)).digest()),
@@ -67,6 +69,7 @@ function harness() {
     },
   });
   vm.runInContext(script, context);
+  vm.runInContext(teacherScript, context);
   context.prepareStudentPortal();
   const config = vm.runInContext("({fields: BLOCK_A_FIELDS, assignmentHeaders: STUDENT_ASSIGNMENT_HEADERS, iterations: STUDENT_PASSWORD_ITERATIONS})", context);
   const assignments = sheets.get("Asignaciones Estudiantes");
@@ -241,4 +244,48 @@ test("supplied workbook imports 12 students and 35 assignments with original pro
     const original = progress.find((row) => String(row[0]) === String(assignment[2]));
     assert.deepEqual(assignment.slice(6, 13), original.slice(4, 11));
   }
+});
+
+test("teacher panel needs its own session, validates only submitted records, reopens and exports", () => {
+  const h = harness();
+  h.properties.set("TEACHER_INITIAL_PASSWORD", "ClaveDocente2026!");
+  h.context.configureTeacherAccess();
+  assert.equal(h.properties.has("TEACHER_INITIAL_PASSWORD"), false);
+  assert.throws(() => h.context.teacherOverview(h.token), /expiró/);
+  assert.throws(() => h.context.teacherLogin("incorrecta"), /incorrecta/);
+  const { token } = h.context.teacherLogin("ClaveDocente2026!");
+  assert.throws(() => h.context.studentRoster(token), /expiró/);
+  assert.throws(() => h.context.teacherSetValidation(token, { orgId: "10", value: "Completado" }), /enviada a revisión/);
+  const draft = h.input(); draft.status = "Borrador";
+  h.context.studentSave(h.token, draft);
+  assert.throws(() => h.context.teacherSetValidation(token, { orgId: "10", value: "Completado" }), /enviada a revisión/);
+  const submit = h.input(); submit.version = 1;
+  submit.answers.A2 = "No tiene";
+  submit.answers.A5 = "Otra"; submit.answers.A5_otra = "  mixta   de familias. ";
+  submit.answers.A7 = ["Otra"]; submit.answers.A7_otra = "Mantención / prevención de habilidades.";
+  h.context.studentSave(h.token, submit);
+  assert.equal(h.context.teacherOverview(token).find((item) => item.orgId === "10").status, "En revisión");
+  h.context.teacherSetValidation(token, { orgId: "10", value: "Completado", note: "Ok" });
+  assert.equal(h.assignments.rows[1][12], "Completado");
+  assert.match(h.assignments.rows[1][13], /Docente: validó v2\. Ok/);
+  const locked = h.input(); locked.version = 2;
+  assert.throws(() => h.context.studentSave(h.token, locked), /validada/);
+  assert.equal(h.context.teacherExport(token, true).split("\r\n").length, 2);
+  const published = JSON.parse(h.context.teacherPublicJson(token));
+  assert.equal(published.fichas.length, 1);
+  assert.match(published.fichas[0].personeria, /^(Tiene|No tiene)$/);
+  const publishedText = JSON.stringify(published);
+  assert.doesNotMatch(publishedText, /A4_tipo|Estudiante de prueba|Docente/);
+  assert.equal(published.fichas[0].id, "10");
+  assert.equal(published.fichas[0].sigla, null);
+  assert.equal(published.fichas[0].origen, "Mixta de familias");
+  assert.deepEqual(published.fichas[0].campos, ["Mantención / prevención de habilidades"]);
+  assert.throws(() => h.context.teacherPublicJson(h.token), /expiró/);
+  h.context.teacherSetValidation(token, { orgId: "10", value: "En Proceso" });
+  assert.equal(JSON.parse(h.context.teacherPublicJson(token)).fichas.length, 0);
+  assert.equal(h.context.teacherExport(token, true).split("\r\n").length, 1);
+  assert.equal(h.context.teacherExport(token, false).split("\r\n").length, 2);
+  assert.throws(() => h.context.teacherSetValidation(token, { orgId: "10", value: "Otro" }));
+  h.context.teacherLogout(token);
+  assert.throws(() => h.context.teacherOverview(token), /expiró/);
 });

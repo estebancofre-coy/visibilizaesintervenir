@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <base target="_top">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visibilizar es Intervenir · Panel docente</title>
+    <style>
+      :root {
+        font-family: Arial, sans-serif; color-scheme: light;
+        --primary: hsl(162 49% 24%); --ink: hsl(204 48% 18%);
+        --paper: hsl(135 14% 96%); --line: hsl(164 24% 83%);
+        --muted: hsl(200 18% 39%); --error: hsl(0 62% 45%);
+        color: var(--ink); background: var(--paper); line-height: 1.5;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; }
+      header { background: var(--primary); color: #fff; padding: 16px max(16px, calc((100vw - 1120px) / 2)); }
+      header a { color: inherit; }
+      main { max-width: 1120px; margin: auto; padding: 32px 16px 64px; }
+      h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 16px; }
+      h2 { font-size: 1.25rem; margin: 0 0 12px; overflow-wrap: anywhere; }
+      .muted { color: var(--muted); }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+      .login { max-width: 480px; margin-top: 24px; }
+      label { display: block; font-weight: 600; margin-bottom: 8px; }
+      input, select, button { font: inherit; }
+      input:not([type="checkbox"]), select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; }
+      button { min-height: 44px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--primary); border-radius: 4px; color: #fff; background: var(--primary); font-weight: 600; }
+      button.secondary { background: #fff; color: var(--primary); }
+      button:disabled { opacity: .6; cursor: wait; }
+      :focus-visible { outline: 3px solid hsl(187 79% 28%); outline-offset: 3px; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 20px; }
+      .toolbar > div { flex: 1 1 200px; }
+      .summary { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+      .summary span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: .875rem; }
+      .workspace { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+      th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      tbody tr[aria-selected="true"] { background: hsl(140 35% 93%); }
+      tbody button { min-height: 32px; padding: 2px 10px; }
+      dl { margin: 0; }
+      dt { font-weight: 600; margin-top: 12px; font-size: .875rem; }
+      dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+      .message { min-height: 24px; margin-top: 12px; }
+      .message.error { color: var(--error); }
+      @media (max-width: 860px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Visibilizar es Intervenir</strong> · Panel docente
+      <br><a href="https://visibilizar.espora-uaysen.org/">Volver al sitio público</a>
+    </header>
+    <main>
+      <section id="loginView">
+        <h1>Revisión de fichas del Bloque A</h1>
+        <form id="loginForm" class="card login">
+          <label for="password">Clave docente</label>
+          <input id="password" type="password" autocomplete="current-password" required maxlength="128">
+          <button id="loginButton" type="submit" style="margin-top:20px;width:100%">Ingresar</button>
+          <p id="loginMessage" class="message error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="panelView" hidden>
+        <div class="toolbar">
+          <div><h1>Fichas por organización</h1></div>
+          <button id="exportValidated" class="secondary" type="button">Exportar validadas (CSV)</button>
+          <button id="exportAll" class="secondary" type="button">Exportar todas (CSV)</button>
+          <button id="exportPublic" class="secondary" type="button">Descargar JSON público (mapa)</button>
+          <button id="reload" class="secondary" type="button">Recargar</button>
+          <button id="logout" class="secondary" type="button">Cerrar sesión</button>
+        </div>
+        <div class="toolbar">
+          <div><label for="filter">Filtrar por estado</label>
+            <select id="filter">
+              <option value="">Todas</option>
+              <option value="En revisión">Pendientes de validar (En revisión)</option>
+              <option value="validada">Validadas</option>
+              <option value="Borrador">Borrador</option>
+              <option value="Sin carga">Sin carga</option>
+            </select></div>
+        </div>
+        <div id="summary" class="summary"></div>
+        <p id="panelMessage" class="message" role="status" aria-live="polite"></p>
+        <div class="workspace">
+          <div class="card table-wrap">
+            <table>
+              <caption class="muted" style="text-align:left;padding-bottom:8px">Selecciona una organización para ver su ficha.</caption>
+              <thead><tr><th>Organización</th><th>Estudiante</th><th>Estado</th><th>Validación</th><th></th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div id="detail" class="card" hidden>
+            <h2 id="detailTitle"></h2>
+            <p id="detailMeta" class="muted"></p>
+            <dl id="answers"></dl>
+            <label for="note" style="margin-top:20px">Nota para la bitácora (opcional)</label>
+            <input id="note" maxlength="500">
+            <div class="actions">
+              <button id="validate" type="button">Validar ficha</button>
+              <button id="reopen" class="secondary" type="button">Reabrir para edición</button>
+            </div>
+            <p id="detailMessage" class="message" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      let token = "";
+      let overview = [];
+      let selected = null;
+      let selectedStatus = "";
+      let busy = false;
+
+      function rpc(name, ...args) {
+        return new Promise((resolve, reject) => {
+          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args);
+        });
+      }
+      function say(id, text, isError) {
+        $(id).textContent = text || "";
+        $(id).classList.toggle("error", Boolean(isError));
+      }
+      function syncActions() {
+        const item = overview.find((entry) => entry.orgId === selected);
+        $("validate").disabled = busy || !item || selectedStatus !== "En revisión" || item.validation === "Completado";
+        $("reopen").disabled = busy || !item || item.validation !== "Completado";
+      }
+      function setBusy(value) {
+        busy = value;
+        document.querySelectorAll("button").forEach((button) => { button.disabled = value; });
+        if (!value) syncActions();
+      }
+      async function run(messageId, task) {
+        if (busy) return;
+        setBusy(true); say(messageId, "");
+        try { await task(); } catch (error) { say(messageId, error.message || "No se pudo completar la operación.", true); }
+        finally { setBusy(false); }
+      }
+      function cell(row, text) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        row.appendChild(td);
+      }
+      function matches(item) {
+        const filter = $("filter").value;
+        if (!filter) return true;
+        if (filter === "validada") return item.validation === "Completado";
+        return item.status === filter && item.validation !== "Completado";
+      }
+      function render() {
+        const count = (predicate) => overview.filter(predicate).length;
+        $("summary").replaceChildren(...[
+          "Organizaciones: " + overview.length,
+          "Validadas: " + count((item) => item.validation === "Completado"),
+          "En revisión: " + count((item) => item.status === "En revisión" && item.validation !== "Completado"),
+          "Borrador: " + count((item) => item.status === "Borrador"),
+          "Sin carga: " + count((item) => item.status === "Sin carga"),
+        ].map((text) => { const span = document.createElement("span"); span.textContent = text; return span; }));
+        const body = $("rows");
+        body.replaceChildren();
+        overview.filter(matches).forEach((item) => {
+          const row = document.createElement("tr");
+          row.setAttribute("aria-selected", String(selected === item.orgId));
+          cell(row, item.name + " (" + item.commune + ")");
+          cell(row, item.student);
+          cell(row, item.status + (item.version ? " · v" + item.version : ""));
+          cell(row, item.validation);
+          const action = document.createElement("td");
+          const button = document.createElement("button");
+          button.type = "button"; button.className = "secondary"; button.textContent = "Ver";
+          button.setAttribute("aria-label", "Ver ficha de " + item.name);
+          button.addEventListener("click", () => openRecord(item));
+          action.appendChild(button); row.appendChild(action);
+          body.appendChild(row);
+        });
+      }
+      async function load() {
+        overview = await rpc("teacherOverview", token);
+        const item = overview.find((entry) => entry.orgId === selected);
+        if (!item) $("detail").hidden = true;
+        else selectedStatus = item.status;
+        render();
+      }
+      function openRecord(item) {
+        run("panelMessage", async () => {
+          const record = await rpc("teacherRecord", token, item.orgId);
+          selected = item.orgId; selectedStatus = record.status;
+          $("detailTitle").textContent = item.name;
+          $("detailMeta").textContent = "Estudiante: " + item.student + " · Versión " + record.version + " · " + record.status + " · Validación: " + item.validation;
+          const list = $("answers");
+          list.replaceChildren();
+          record.fields.forEach((field) => {
+            const value = record.answers[field.id];
+            const empty = value === "" || (Array.isArray(value) && !value.length);
+            if (empty && field.when) return;
+            const dt = document.createElement("dt"); dt.textContent = field.id + " · " + field.label;
+            const dd = document.createElement("dd");
+            dd.textContent = value === null ? "No informado" : Array.isArray(value) ? (value.join("; ") || "—") : (value === "" ? "—" : String(value));
+            list.append(dt, dd);
+          });
+          $("note").value = "";
+          $("detail").hidden = false;
+          say("detailMessage", "");
+          render();
+        });
+      }
+      async function setValidation(value) {
+        const item = overview.find((entry) => entry.orgId === selected);
+        if (!item || busy) return;
+        const verb = value === "Completado" ? "validar" : "reabrir";
+        if (!window.confirm("¿Confirmas " + verb + " la ficha de " + item.name + "?")) return;
+        setBusy(true); say("detailMessage", "");
+        try {
+          await rpc("teacherSetValidation", token, { orgId: selected, value: value, note: $("note").value });
+          await load();
+          const updated = overview.find((entry) => entry.orgId === selected);
+          $("detailMeta").textContent = "Estado: " + updated.status + " · Validación: " + updated.validation;
+          say("detailMessage", value === "Completado" ? "Ficha validada." : "Ficha reabierta para edición.");
+        } catch (error) {
+          say("detailMessage", error.message || "No se pudo completar la operación.", true);
+        } finally {
+          setBusy(false);
+        }
+      }
+      function download(csv, name, type) {
+        const blob = new Blob([type ? csv : "\ufeff" + csv], { type: type || "text/csv;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob); link.download = name;
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      }
+
+      $("loginForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (busy) return;
+        setBusy(true); say("loginMessage", "");
+        rpc("teacherLogin", $("password").value)
+          .then((session) => { token = session.token; $("password").value = ""; return load(); })
+          .then(() => { $("loginView").hidden = true; $("panelView").hidden = false; })
+          .catch((error) => { token = ""; say("loginMessage", error.message || "No se pudo ingresar.", true); })
+          .finally(() => setBusy(false));
+      });
+      $("filter").addEventListener("change", render);
+      $("reload").addEventListener("click", () => run("panelMessage", load));
+      $("validate").addEventListener("click", () => setValidation("Completado"));
+      $("reopen").addEventListener("click", () => setValidation("En Proceso"));
+      $("exportValidated").addEventListener("click", () => run("panelMessage", async () => download(await rpc("teacherExport", token, true), "fichas-validadas.csv")));
+      $("exportPublic").addEventListener("click", () => run("panelMessage", async () => download(await rpc("teacherPublicJson", token), "fichas.json", "application/json;charset=utf-8")));
+      $("exportAll").addEventListener("click", () => run("panelMessage", async () => download(await rpc("teacherExport", token, false), "fichas-todas.csv")));
+      $("logout").addEventListener("click", async () => {
+        const old = token; token = "";
+        try { await rpc("teacherLogout", old); } catch (_) { /* la sesión expira sola */ }
+        location.reload();
+      });
+    </script>
+  </body>
+</html>

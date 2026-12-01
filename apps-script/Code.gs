@@ -31,7 +31,13 @@ const INTERVIEW_FIELDS = ["nombre", "rol", "consentimiento", "notas"];
 const EVIDENCE_FIELDS = ["descripcion", "ubicacion", "medicion"];
 
 function doGet(event) {
-  const students = event && event.parameter && event.parameter.portal === "estudiantes";
+  const portal = event && event.parameter && event.parameter.portal;
+  if (portal === "docentes") {
+    return HtmlService.createHtmlOutputFromFile("Teacher")
+      .setTitle("Visibilizar es Intervenir · Panel docente")
+      .addMetaTag("viewport", "width=device-width, initial-scale=1");
+  }
+  const students = portal === "estudiantes";
   const studentTemplate = ["Student", "Students", "StudentPortal"].find(function (name) {
     try {
       return HtmlService.createHtmlOutputFromFile(name) !== null;

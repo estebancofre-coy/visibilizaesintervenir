@@ -70,7 +70,7 @@ export function CursoSection({ ir }: { ir: (r: string) => void }) {
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button onClick={() => ir('#/programa')}>Ver programa completo</Button>
-            <Button variant="outline" onClick={() => ir('#/presentacion')}>Presentación primera clase</Button>
+            <Button variant="outline" onClick={() => ir('#/presentacion')}>Ver presentación</Button>
           </div>
         </div>
         <Card className="bg-primary text-primary-foreground relative overflow-hidden">

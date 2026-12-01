@@ -12,6 +12,22 @@ const EVALS = [
   { nombre: 'Presentación oral (RAE 3)', pct: 25 },
 ];
 
+const ESTUDIANTES = [
+  'Ayancán Barría, Natalia Paz',
+  'Calisto Silva, Luz María Belén',
+  'Campos Millacura, David Andrés',
+  'Contreras Cerro, Nicolás Gonzalo',
+  'España Cumin, Constanza Marcela',
+  'Esparza Jara, Antonella',
+  'Ignao Ruiz, Yeisabet Cottenie',
+  'Mac-Kay Saavedra, Francisca Javiera',
+  'Perez Barria, Tatiana Valeska',
+  'Poblete Poblete, Cesar Antonio',
+  'Rios Alzate, Laura',
+  'Sánchez Triviño, Damián Javier',
+  'Torres Rogel, Tiare Soledad',
+];
+
 function Slide({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`slide activa flex-col items-center justify-center text-center px-6 py-16 min-h-[70vh] ${className}`}>
@@ -43,7 +59,7 @@ export function PresentacionPage() {
       <img src={assetUrl('assets/logo-uaysen-horizontal.png')} alt="Universidad de Aysén — Patagonia" className="h-20 w-auto bg-white rounded-lg p-2 mb-8" />
       <h1 className="text-5xl font-extrabold text-primary">Trabajo Social y Discapacidad</h1>
       <p className="text-xl text-muted-foreground mt-4">TSE013-1 · Electivo · 2026-II</p>
-      <p className="text-muted-foreground mt-2">Esteban Cofré · Romina Barría · con Cristina Barrientos (ACIPA)</p>
+      <p className="text-muted-foreground mt-2">Esteban Cofré · Cristina Barrientos (ACIPA) · Autoría estudiantil</p>
     </Slide>,
     <Slide key={1}>
       <h2 className="text-4xl font-bold text-primary">Ficha del curso</h2>
@@ -113,11 +129,21 @@ export function PresentacionPage() {
       </ul>
     </Slide>,
     <Slide key={10}>
-      <h2 className="text-4xl font-bold text-primary">Equipo docente</h2>
-      <div className="mt-8 grid sm:grid-cols-3 gap-4 max-w-3xl">
-        {[['Esteban Cofré', 'Trabajo Social'], ['Romina Barría', 'Terapia Ocupacional'], ['Cristina Barrientos', 'Presidenta ACIPA']].map(([n, r]) => (
-          <div key={n} className="border rounded-xl p-6"><p className="font-bold text-lg">{n}</p><p className="text-muted-foreground">{r}</p></div>
-        ))}
+      <h2 className="text-4xl font-bold text-primary">Autoría del trabajo</h2>
+      <div className="mt-6 max-w-4xl w-full">
+        <div className="grid sm:grid-cols-2 gap-3 mb-4">
+          {[
+            ['Esteban Cofré', 'Trabajo Social'],
+            ['Cristina Barrientos', 'Presidenta ACIPA'],
+          ].map(([n, r]) => (
+            <div key={n} className="border rounded-xl p-4"><p className="font-bold">{n}</p><p className="text-sm text-muted-foreground">{r}</p></div>
+          ))}
+        </div>
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2">
+          {ESTUDIANTES.map(nombre => (
+            <div key={nombre} className="border rounded-lg px-3 py-2 text-sm">{nombre}</div>
+          ))}
+        </div>
       </div>
     </Slide>,
     <Slide key={11}>

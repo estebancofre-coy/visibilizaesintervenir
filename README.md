@@ -11,7 +11,7 @@ Mapa público de organizaciones de personas con discapacidad y neurodivergentes 
 - **Presentación**: deck de 12 diapositivas navegable por teclado para la primera clase.
 - **Cartilla in situ**: instrumento de diagnóstico de barreras por agrupación (RAE 2).
 - **Observa Chile**: marco legal y guía de campo nacional (Ley 20.422 / OGUC), con cartilla para edificios y eventos, evidencia fotográfica, puntaje automático y descarga de informe PDF. Cuando se despliega Apps Script y se configura su URL, el portal guarda respuestas y fotos en una hoja y carpeta privadas de Google Drive.
-- **Panel de gestión**: validación de fichas, subida de nuevas organizaciones y registro de actividad (cuentas demo, datos en localStorage del navegador).
+- **Panel docente**: botón del encabezado que abre `?portal=docentes` en Apps Script (clave docente propia, revisión, validación, reapertura y exportación de fichas A1–A18). Solo aparece si `VITE_APPS_SCRIPT_URL` está configurada.
 - **Ingreso de estudiantes**: portal de Apps Script con acceso compartido, identificación por listado del curso, organizaciones asignadas, avances y carga estandarizada A1–A18. Los borradores y envíos quedan en Sheets, no en el mapa público.
 
 ## Accesibilidad
@@ -84,7 +84,7 @@ Para ejecutar las pruebas del portal sin acceder a Google ni a datos reales: `no
 ## Importante al self-hostear
 
 - **La base de datos de la plataforma Kimi no viaja con el código exportado.** Necesitas tu propia base MySQL (`DATABASE_URL` en `.env`) para usar el backend Hono/MySQL. El router MySQL de inspecciones no se monta en la API porque no incluye autenticación de lectura; usa Apps Script + Sheets + Drive para persistir inspecciones privadas.
-- **Las cuentas del panel de gestión son de demostración** (definidas en `src/data/organizaciones.ts`) y las fichas se guardan en localStorage del navegador. Para producción con datos reales, migra ese flujo a un backend con autenticación.
+- **El panel de gestión demo fue reemplazado** por el Panel docente de Apps Script; el sitio ya no incluye cuentas demo ni edición local de organizaciones. El mapa sigue leyendo `ORGANIZACIONES_BASE` (ver `src/data/organizaciones.ts`).
 - **Kimi login no está incluido** en el código exportado; requiere credenciales propias si se quiere OAuth.
 
 ## Equipo docente

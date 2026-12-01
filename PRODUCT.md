@@ -21,13 +21,13 @@ A regional public organization map is integrated with course materials, field in
 
 ## Operating Context
 
-Visitors use the site on desktop and mobile web. The map uses Leaflet and OpenStreetMap. Organization records and management-panel demonstration data are stored in the browser; Observa Chile inspections and evidence are saved locally in the browser. The application also includes course materials, a presentation, field checklists, CSV export, and PDF report generation.
+Visitors use the site on desktop and mobile web. The map uses Leaflet and OpenStreetMap. Organization records are bundled with the site; Observa Chile inspections and evidence are saved locally in the browser. The application also includes course materials, a presentation, field checklists, CSV export, and PDF report generation.
 
 ## Capabilities and Constraints
 
 - Public map of organizations across Aysén, searchable and filterable by commune and type, with an accessible table alternative and CSV export.
 - Course program, keyboard-navigable presentation, in-situ checklist, and Observa Chile legal and field guide with accessibility checklist, photo evidence, scoring, and PDF report.
-- Demonstration management panel for organization records.
+- Teacher panel link (Apps Script `?portal=docentes`) for validating student-submitted records.
 - Preserve the existing product name, mission, content, features, accessibility controls, and institutional attribution during visual redesign.
 - Do not imply that ESPORA sponsors, operates, or endorses this product. Do not add the FAO mark or other institutional marks from the ESPORA package.
 

@@ -3,7 +3,6 @@ import { Header } from '@/sections/Header';
 import { Hero } from '@/sections/Hero';
 import { MapaSection } from '@/sections/MapaSection';
 import { AccesibilidadSection, ComoParticipar, CursoSection, Footer } from '@/sections/Secciones';
-import { PanelOperador } from '@/sections/PanelOperador';
 import { ProgramaPage } from '@/pages/ProgramaPage';
 import { PresentacionPage } from '@/pages/PresentacionPage';
 import { CartillaPage } from '@/pages/CartillaPage';
@@ -28,8 +27,7 @@ function rutaActual(): string {
 export default function App() {
   const a11y = useA11y();
   const [ruta, setRuta] = useState(rutaActual);
-  const [panel, setPanel] = useState(false);
-  const [orgs, setOrgs] = useState<Organizacion[]>(() => cargarOrganizaciones());
+  const [orgs] = useState<Organizacion[]>(() => cargarOrganizaciones());
 
   useEffect(() => {
     const onHash = () => setRuta(rutaActual());
@@ -59,7 +57,6 @@ export default function App() {
       <Header
         ruta={ruta}
         ir={ir}
-        onPanel={() => setPanel(true)}
         altoContraste={a11y.altoContraste}
         textoGrande={a11y.textoGrande}
         toggleContraste={a11y.toggleContraste}
@@ -86,7 +83,6 @@ export default function App() {
         {ruta === '#/estudiantes' && <EstudiantesPage />}
       </div>
       <Footer />
-      <PanelOperador abierto={panel} onCerrar={() => setPanel(false)} organizaciones={orgs} onCambio={setOrgs} />
     </div>
   );
 }

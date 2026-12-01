@@ -2,9 +2,9 @@ import { Button } from '@/components/ui/button';
 import { Contrast, Type, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { assetUrl } from '@/lib/assetUrl';
+import { appsScriptPortalUrl } from '@/lib/appsScriptPortal';
 
 interface Props {
-  onPanel: () => void;
   altoContraste: boolean;
   textoGrande: boolean;
   toggleContraste: () => void;
@@ -23,6 +23,7 @@ const NAV = [
 
 export function Header(p: Props) {
   const [abierto, setAbierto] = useState(false);
+  const panelUrl = appsScriptPortalUrl('docentes');
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-card shadow-sm">
       <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-4">
@@ -42,7 +43,13 @@ export function Header(p: Props) {
           ))}
           <Button size="sm" onClick={() => p.ir('#/estudiantes')} className="ml-2"
             aria-current={p.ruta === '#/estudiantes' ? 'page' : undefined}>Ingresar estudiantes</Button>
-          <Button size="sm" variant="ghost" onClick={p.onPanel}>Panel demo</Button>
+          {panelUrl && (
+            <Button size="sm" variant="ghost" asChild>
+              <a href={panelUrl} target="_blank" rel="noopener noreferrer">
+                Panel docente<span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            </Button>
+          )}
           <div className="flex items-center gap-1 ml-2 border-l pl-2" role="group" aria-label="Controles de accesibilidad">
             <Button variant={p.altoContraste ? 'default' : 'outline'} size="icon" onClick={p.toggleContraste}
               aria-pressed={p.altoContraste} title="Alto contraste" aria-label="Alternar alto contraste"><Contrast className="h-4 w-4" /></Button>
@@ -64,7 +71,13 @@ export function Header(p: Props) {
           ))}
           <Button onClick={() => { p.ir('#/estudiantes'); setAbierto(false); }}
             aria-current={p.ruta === '#/estudiantes' ? 'page' : undefined}>Ingresar estudiantes</Button>
-          <Button variant="outline" onClick={() => { p.onPanel(); setAbierto(false); }}>Panel demo (datos locales)</Button>
+          {panelUrl && (
+            <Button variant="outline" asChild>
+              <a href={panelUrl} target="_blank" rel="noopener noreferrer" onClick={() => setAbierto(false)}>
+                Panel docente<span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            </Button>
+          )}
           <div className="flex gap-2">
             <Button variant={p.altoContraste ? 'default' : 'outline'} onClick={p.toggleContraste} aria-pressed={p.altoContraste}><Contrast className="h-4 w-4 mr-2" /> Contraste</Button>
             <Button variant={p.textoGrande ? 'default' : 'outline'} onClick={p.toggleTexto} aria-pressed={p.textoGrande}><Type className="h-4 w-4 mr-2" /> Texto</Button>

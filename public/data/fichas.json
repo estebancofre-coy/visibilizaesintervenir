@@ -119,13 +119,13 @@
       "comuna": "Coyhaique",
       "fundacion": null,
       "personeria": "Tiene",
-      "origen": "De personas con discapacidad (autogestión) - De familiares o cuidadores - Prestadora de servicios (profesionales / técnicos)",
+      "origen": "Mixta",
       "discapacidades": [
         "Psicosocial o de salud mental",
         "Múltiple"
       ],
       "campos": [
-        "Mantención / prevención de habilidades."
+        "Mantención y prevención de habilidades"
       ],
       "ambito": "Comunal",
       "comunas": "Coyhaique",
@@ -149,7 +149,7 @@
     {
       "id": "19",
       "nombre": "AGRUPACIÓN CRECER PATAGONIA / Cuidadores Principales",
-      "sigla": "No tiene",
+      "sigla": null,
       "comuna": "Coyhaique",
       "fundacion": 2024,
       "personeria": "Tiene",
@@ -286,7 +286,7 @@
       "comuna": "Coyhaique",
       "fundacion": 2020,
       "personeria": "Tiene",
-      "origen": "De personas autistas, familia y cuidadores",
+      "origen": "De personas autistas, familiares y cuidadores",
       "discapacidades": [
         "Psicosocial o de salud mental"
       ],

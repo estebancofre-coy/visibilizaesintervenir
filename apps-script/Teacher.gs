@@ -145,22 +145,30 @@ function teacherExport(token, validatedOnly) {
   }).join("\r\n");
 }
 
+// Limpia texto libre: espacios, punto final y mayúscula inicial. Valores sin contenido real pasan a null.
+function cleanPublicText_(value) {
+  if (value === undefined || value === null) return null;
+  let text = String(value).replace(/\s+/g, " ").trim().replace(/[.;,\s]+$/, "");
+  if (!text || /^(no tiene|no aplica|n\/a|ninguna?|sin sigla|no|-|\.)$/i.test(text)) return null;
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 // Campos públicos del Bloque A. Excluye A4_tipo (solo se publica Tiene/No tiene), datos de estudiantes y bitácora.
 function studentPublicRecord_(item, latest) {
   const a = studentRecordAnswers_(latest);
   const known = function (value) { return value === undefined || value === "" ? null : value; };
   const list = function (value, otherKey, otherText) {
     if (!Array.isArray(value)) return null;
-    return value.map(function (entry) { return entry === otherKey && otherText ? otherText : entry; });
+    return value.map(function (entry) { return entry === otherKey && otherText ? cleanPublicText_(otherText) || entry : entry; });
   };
   return {
     id: item.orgId,
     nombre: known(a.A1) || item.orgName,
-    sigla: known(a.A2),
+    sigla: cleanPublicText_(a.A2),
     comuna: item.commune,
     fundacion: known(a.A3),
     personeria: a.A4 === null || a.A4 === undefined ? null : (a.A4 === "Sí" ? "Tiene" : "No tiene"),
-    origen: a.A5 === "Otra" && a.A5_otra ? a.A5_otra : known(a.A5),
+    origen: a.A5 === "Otra" && a.A5_otra ? (cleanPublicText_(a.A5_otra) || "Otra") : known(a.A5),
     discapacidades: list(a.A6),
     campos: list(a.A7, "Otra", a.A7_otra),
     ambito: known(a.A8),

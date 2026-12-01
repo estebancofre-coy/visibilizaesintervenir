@@ -260,6 +260,9 @@ test("teacher panel needs its own session, validates only submitted records, reo
   h.context.studentSave(h.token, draft);
   assert.throws(() => h.context.teacherSetValidation(token, { orgId: "10", value: "Completado" }), /enviada a revisión/);
   const submit = h.input(); submit.version = 1;
+  submit.answers.A2 = "No tiene";
+  submit.answers.A5 = "Otra"; submit.answers.A5_otra = "  mixta   de familias. ";
+  submit.answers.A7 = ["Otra"]; submit.answers.A7_otra = "Mantención / prevención de habilidades.";
   h.context.studentSave(h.token, submit);
   assert.equal(h.context.teacherOverview(token).find((item) => item.orgId === "10").status, "En revisión");
   h.context.teacherSetValidation(token, { orgId: "10", value: "Completado", note: "Ok" });
@@ -274,6 +277,9 @@ test("teacher panel needs its own session, validates only submitted records, reo
   const publishedText = JSON.stringify(published);
   assert.doesNotMatch(publishedText, /A4_tipo|Estudiante de prueba|Docente/);
   assert.equal(published.fichas[0].id, "10");
+  assert.equal(published.fichas[0].sigla, null);
+  assert.equal(published.fichas[0].origen, "Mixta de familias");
+  assert.deepEqual(published.fichas[0].campos, ["Mantención / prevención de habilidades"]);
   assert.throws(() => h.context.teacherPublicJson(h.token), /expiró/);
   h.context.teacherSetValidation(token, { orgId: "10", value: "En Proceso" });
   assert.equal(JSON.parse(h.context.teacherPublicJson(token)).fichas.length, 0);

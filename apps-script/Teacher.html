@@ -71,6 +71,7 @@
           <div><h1>Fichas por organización</h1></div>
           <button id="exportValidated" class="secondary" type="button">Exportar validadas (CSV)</button>
           <button id="exportAll" class="secondary" type="button">Exportar todas (CSV)</button>
+          <button id="exportPublic" class="secondary" type="button">Descargar JSON público (mapa)</button>
           <button id="reload" class="secondary" type="button">Recargar</button>
           <button id="logout" class="secondary" type="button">Cerrar sesión</button>
         </div>
@@ -228,8 +229,8 @@
           setBusy(false);
         }
       }
-      function download(csv, name) {
-        const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+      function download(csv, name, type) {
+        const blob = new Blob([type ? csv : "\ufeff" + csv], { type: type || "text/csv;charset=utf-8" });
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob); link.download = name;
         document.body.appendChild(link); link.click(); link.remove();
@@ -251,6 +252,7 @@
       $("validate").addEventListener("click", () => setValidation("Completado"));
       $("reopen").addEventListener("click", () => setValidation("En Proceso"));
       $("exportValidated").addEventListener("click", () => run("panelMessage", async () => download(await rpc("teacherExport", token, true), "fichas-validadas.csv")));
+      $("exportPublic").addEventListener("click", () => run("panelMessage", async () => download(await rpc("teacherPublicJson", token), "fichas.json", "application/json;charset=utf-8")));
       $("exportAll").addEventListener("click", () => run("panelMessage", async () => download(await rpc("teacherExport", token, false), "fichas-todas.csv")));
       $("logout").addEventListener("click", async () => {
         const old = token; token = "";

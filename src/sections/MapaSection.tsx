@@ -7,7 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Download, Eraser, Mail, MapPin, Phone, Clock } from 'lucide-react';
+import { Download, Eraser, MapPin, Clock } from 'lucide-react';
+import { ContactoDesplegable } from '@/components/ContactoDesplegable';
 import { COMUNAS, TIPOS, type Organizacion } from '@/data/organizaciones';
 import { assetUrl } from '@/lib/assetUrl';
 
@@ -223,10 +224,9 @@ export function MapaSection({ organizaciones }: Props) {
               <CardContent className="text-sm space-y-1.5">
                 <p className="text-muted-foreground">{o.descripcion.slice(0, 140)}…</p>
                 <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 shrink-0" /> {o.direccion}</p>
-                <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5 shrink-0" /> {o.telefono}</p>
-                <p className="flex items-center gap-2"><Mail className="h-3.5 w-3.5 shrink-0" /> {o.email}</p>
                 <p className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 shrink-0" /> {o.horario}</p>
                 <p className="pt-1 text-secondary font-medium">♿ {o.accesibilidad}</p>
+                <div className="pt-1"><ContactoDesplegable nombre={o.nombre} telefono={o.telefono} email={o.email} /></div>
               </CardContent>
             </Card>
           ))}
@@ -250,7 +250,7 @@ export function MapaSection({ organizaciones }: Props) {
                   <TableCell>{o.comuna}</TableCell>
                   <TableCell>{o.tipo}</TableCell>
                   <TableCell>{o.direccion}</TableCell>
-                  <TableCell>{o.telefono}<br />{o.email}</TableCell>
+                  <TableCell><ContactoDesplegable nombre={o.nombre} telefono={o.telefono} email={o.email} /></TableCell>
                   <TableCell>{o.accesibilidad}</TableCell>
                 </TableRow>
               ))}

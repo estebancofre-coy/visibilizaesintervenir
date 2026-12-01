@@ -144,3 +144,51 @@ function teacherExport(token, validatedOnly) {
     }).join(",");
   }).join("\r\n");
 }
+
+// Campos públicos del Bloque A. Excluye A4_tipo (solo se publica Tiene/No tiene), datos de estudiantes y bitácora.
+function studentPublicRecord_(item, latest) {
+  const a = studentRecordAnswers_(latest);
+  const known = function (value) { return value === undefined || value === "" ? null : value; };
+  const list = function (value, otherKey, otherText) {
+    if (!Array.isArray(value)) return null;
+    return value.map(function (entry) { return entry === otherKey && otherText ? otherText : entry; });
+  };
+  return {
+    id: item.orgId,
+    nombre: known(a.A1) || item.orgName,
+    sigla: known(a.A2),
+    comuna: item.commune,
+    fundacion: known(a.A3),
+    personeria: a.A4 === null || a.A4 === undefined ? null : (a.A4 === "Sí" ? "Tiene" : "No tiene"),
+    origen: a.A5 === "Otra" && a.A5_otra ? a.A5_otra : known(a.A5),
+    discapacidades: list(a.A6),
+    campos: list(a.A7, "Otra", a.A7_otra),
+    ambito: known(a.A8),
+    comunas: known(a.A9),
+    territorio: known(a.A10),
+    socios: known(a.A11),
+    usuarios: known(a.A12),
+    directivaDiscapacidad: known(a.A13),
+    directiva: known(a.A14),
+    reuniones: known(a.A15),
+    financiamiento: list(a.A16),
+    espacio: known(a.A17),
+    espacioAccesible: known(a.A18),
+    version: Number(latest[5]),
+    actualizado: Utilities.formatDate(new Date(latest[1]), "America/Santiago", "yyyy-MM-dd"),
+  };
+}
+
+function teacherPublicJson(token) {
+  teacherSession_(token);
+  const records = studentRows_(studentSheet_(STUDENT_SHEETS.records, STUDENT_RECORD_HEADERS));
+  const fichas = [];
+  studentAssignments_().forEach(function (item) {
+    const latest = studentLatestRecord_(records, item.orgId);
+    if (latest && item.progress[6] === "Completado") fichas.push(studentPublicRecord_(item, latest));
+  });
+  return JSON.stringify({
+    generado: Utilities.formatDate(new Date(), "America/Santiago", "yyyy-MM-dd'T'HH:mm"),
+    fichas: fichas,
+  }, null, 2);
+}

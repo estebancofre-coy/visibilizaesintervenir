@@ -268,7 +268,15 @@ test("teacher panel needs its own session, validates only submitted records, reo
   const locked = h.input(); locked.version = 2;
   assert.throws(() => h.context.studentSave(h.token, locked), /validada/);
   assert.equal(h.context.teacherExport(token, true).split("\r\n").length, 2);
+  const published = JSON.parse(h.context.teacherPublicJson(token));
+  assert.equal(published.fichas.length, 1);
+  assert.match(published.fichas[0].personeria, /^(Tiene|No tiene)$/);
+  const publishedText = JSON.stringify(published);
+  assert.doesNotMatch(publishedText, /A4_tipo|Estudiante de prueba|Docente/);
+  assert.equal(published.fichas[0].id, "10");
+  assert.throws(() => h.context.teacherPublicJson(h.token), /expiró/);
   h.context.teacherSetValidation(token, { orgId: "10", value: "En Proceso" });
+  assert.equal(JSON.parse(h.context.teacherPublicJson(token)).fichas.length, 0);
   assert.equal(h.context.teacherExport(token, true).split("\r\n").length, 1);
   assert.equal(h.context.teacherExport(token, false).split("\r\n").length, 2);
   assert.throws(() => h.context.teacherSetValidation(token, { orgId: "10", value: "Otro" }));

@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Header } from '@/sections/Header';
 import { Hero } from '@/sections/Hero';
 import { MapaSection } from '@/sections/MapaSection';
+import { FichasSection } from '@/sections/FichasSection';
 import { AccesibilidadSection, ComoParticipar, CursoSection, Footer } from '@/sections/Secciones';
 import { ProgramaPage } from '@/pages/ProgramaPage';
 import { PresentacionPage } from '@/pages/PresentacionPage';
@@ -67,6 +68,7 @@ export default function App() {
           <main>
             <Hero ir={ir} />
             <MapaSection organizaciones={orgs.filter(o => o.estado === 'activa' || true)} />
+            <FichasSection />
             <ComoParticipar />
             <CursoSection ir={ir} />
             <AccesibilidadSection />

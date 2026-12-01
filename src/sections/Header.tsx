@@ -24,10 +24,17 @@ const NAV = [
 export function Header(p: Props) {
   const [abierto, setAbierto] = useState(false);
   const panelUrl = appsScriptPortalUrl('docentes');
+  // Clic simple navega dentro de la SPA; con Ctrl/Cmd/Mayús o botón central se conserva el comportamiento nativo del enlace.
+  const enlace = (ruta: string, cerrar = false) => (e: React.MouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    p.ir(ruta);
+    if (cerrar) setAbierto(false);
+  };
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-card shadow-sm">
       <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-4">
-        <a href="#/" onClick={(e) => { e.preventDefault(); p.ir('#/'); }} className="flex min-w-0 items-center gap-3 shrink-0" aria-label="Inicio — Visibilizar es Intervenir">
+        <a href="#/" onClick={enlace('#/')} className="flex min-w-0 items-center gap-3 shrink-0" aria-label="Inicio — Visibilizar es Intervenir">
           <img src={assetUrl('assets/espora/espora-arbol-bosque.png')} alt="" className="h-11 w-11 shrink-0 object-contain" />
           <span className="leading-tight">
             <span className="block font-bold text-primary text-sm sm:text-base">Visibilizar es Intervenir</span>
@@ -37,12 +44,13 @@ export function Header(p: Props) {
 
         <nav className="hidden xl:flex min-w-0 flex-nowrap justify-end items-center gap-0.5 ml-auto" aria-label="Navegación principal">
           {NAV.map(n => (
-            <Button key={n.ruta} variant={p.ruta === n.ruta ? 'secondary' : 'ghost'} size="sm" className="px-2.5"
-              aria-current={p.ruta === n.ruta ? 'page' : undefined}
-              onClick={() => p.ir(n.ruta)}>{n.label}</Button>
+            <Button key={n.ruta} variant={p.ruta === n.ruta ? 'secondary' : 'ghost'} size="sm" className="px-2.5" asChild>
+              <a href={n.ruta} aria-current={p.ruta === n.ruta ? 'page' : undefined} onClick={enlace(n.ruta)}>{n.label}</a>
+            </Button>
           ))}
-          <Button size="sm" onClick={() => p.ir('#/estudiantes')} className="ml-2 px-2.5"
-            aria-current={p.ruta === '#/estudiantes' ? 'page' : undefined}>Ingresar estudiantes</Button>
+          <Button size="sm" className="ml-2 px-2.5" asChild>
+            <a href="#/estudiantes" aria-current={p.ruta === '#/estudiantes' ? 'page' : undefined} onClick={enlace('#/estudiantes')}>Ingresar estudiantes</a>
+          </Button>
           {panelUrl && (
             <Button size="sm" variant="ghost" className="px-2.5" asChild>
               <a href={panelUrl} target="_blank" rel="noopener noreferrer">
@@ -67,11 +75,13 @@ export function Header(p: Props) {
       {abierto && (
         <nav className="xl:hidden border-t px-4 py-3 flex flex-col gap-2" aria-label="Navegación móvil">
           {NAV.map(n => (
-            <Button key={n.ruta} variant={p.ruta === n.ruta ? 'secondary' : 'ghost'} className="justify-start"
-              onClick={() => { p.ir(n.ruta); setAbierto(false); }}>{n.label}</Button>
+            <Button key={n.ruta} variant={p.ruta === n.ruta ? 'secondary' : 'ghost'} className="justify-start" asChild>
+              <a href={n.ruta} aria-current={p.ruta === n.ruta ? 'page' : undefined} onClick={enlace(n.ruta, true)}>{n.label}</a>
+            </Button>
           ))}
-          <Button onClick={() => { p.ir('#/estudiantes'); setAbierto(false); }}
-            aria-current={p.ruta === '#/estudiantes' ? 'page' : undefined}>Ingresar estudiantes</Button>
+          <Button asChild>
+            <a href="#/estudiantes" aria-current={p.ruta === '#/estudiantes' ? 'page' : undefined} onClick={enlace('#/estudiantes', true)}>Ingresar estudiantes</a>
+          </Button>
           {panelUrl && (
             <Button variant="outline" asChild>
               <a href={panelUrl} target="_blank" rel="noopener noreferrer" onClick={() => setAbierto(false)}>

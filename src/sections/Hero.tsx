@@ -80,7 +80,7 @@ export function Hero({ ir }: { ir: (r: string) => void }) {
             </div>
           </div>
         </div>
-        <div className="hero-art-stage" aria-label="Ilustración Mapa de Inclusión de la Región de Aysén">
+        <div className="hero-art-stage md:self-start md:mt-2" aria-label="Ilustración Mapa de Inclusión de la Región de Aysén">
           <img
             src={assetUrl('assets/hero-inclusivo.webp')}
             alt="Ilustración territorial Mapa de Inclusión — Agrupaciones de personas con discapacidad de la Región de Aysén"

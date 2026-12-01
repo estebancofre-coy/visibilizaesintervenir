@@ -42,7 +42,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          VITE_BASE_PATH: /mapadeinclusion/
+          VITE_BASE_PATH: /visibilizaesintervenir/
           VITE_APPS_SCRIPT_URL: ${{ vars.VITE_APPS_SCRIPT_URL }}
 
       - name: Upload static site

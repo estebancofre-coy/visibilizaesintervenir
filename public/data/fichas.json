@@ -1,4 +1,571 @@
 {
-  "generado": null,
-  "fichas": []
+  "generado": "2026-12-01T00:19",
+  "fichas": [
+    {
+      "id": "25",
+      "nombre": "Centro de padres y apoderados Escuela Diferencial Despertar",
+      "sigla": null,
+      "comuna": "Aisén",
+      "fundacion": 1983,
+      "personeria": "Tiene",
+      "origen": "De personas con discapacidad (autogestión)",
+      "discapacidades": [
+        "Visual",
+        "Auditiva",
+        "Física o motriz",
+        "Intelectual o del desarrollo"
+      ],
+      "campos": [
+        "Educación",
+        "Empleo y formación laboral",
+        "Deporte y recreación",
+        "Defensa y promoción de derechos",
+        "Apoyo a familias y cuidadores"
+      ],
+      "ambito": "Comunal",
+      "comunas": "Aisén",
+      "territorio": "Mixto",
+      "socios": 70,
+      "usuarios": 75,
+      "directivaDiscapacidad": "Ninguna",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Semanal",
+      "financiamiento": [
+        "Cuotas de socios/as",
+        "Fondos públicos concursables"
+      ],
+      "espacio": "Propio",
+      "espacioAccesible": "Sí",
+      "version": 1,
+      "actualizado": "2026-11-27"
+    },
+    {
+      "id": "26",
+      "nombre": "Fundación Fibromialgia, Dolor Crónico y Terapias Complementarias - Fundación Renaciendo Juntos",
+      "sigla": null,
+      "comuna": "Aisén",
+      "fundacion": 2021,
+      "personeria": "Tiene",
+      "origen": "Mixta",
+      "discapacidades": [
+        "Visual",
+        "Auditiva",
+        "Física o motriz",
+        "Intelectual o del desarrollo",
+        "Psicosocial o de salud mental",
+        "Múltiple"
+      ],
+      "campos": [
+        "Rehabilitación",
+        "Deporte y recreación",
+        "Apoyo a familias y cuidadores",
+        "Salud"
+      ],
+      "ambito": "Regional",
+      "comunas": "Aisén",
+      "territorio": "Mixto",
+      "socios": 52,
+      "usuarios": 40,
+      "directivaDiscapacidad": "Minoría",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Semanal",
+      "financiamiento": [
+        "Cuotas de socios/as",
+        "Fondos públicos concursables"
+      ],
+      "espacio": "Sin espacio fijo",
+      "espacioAccesible": "No aplica (sin espacio fijo)",
+      "version": 1,
+      "actualizado": "2026-11-27"
+    },
+    {
+      "id": "20",
+      "nombre": "Agrupación de No Videntes Social y Cultural Visión de Futuro",
+      "sigla": null,
+      "comuna": "Aisén",
+      "fundacion": 2012,
+      "personeria": "Tiene",
+      "origen": "De personas con discapacidad (autogestión)",
+      "discapacidades": [
+        "Visual"
+      ],
+      "campos": [
+        "Educación",
+        "Deporte y recreación",
+        "Cultura y arte",
+        "Apoyo a familias y cuidadores"
+      ],
+      "ambito": "Comunal",
+      "comunas": "Aisén",
+      "territorio": "Mixto",
+      "socios": 18,
+      "usuarios": 15,
+      "directivaDiscapacidad": "Mayoría",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Mensual",
+      "financiamiento": [
+        "Cuotas de socios/as",
+        "Fondos públicos concursables"
+      ],
+      "espacio": "Sin espacio fijo",
+      "espacioAccesible": "No aplica (sin espacio fijo)",
+      "version": 1,
+      "actualizado": "2026-11-27"
+    },
+    {
+      "id": "5",
+      "nombre": "Centro De Padres Y Apoderados Fundación Coanil Taller Laboral Patagonia",
+      "sigla": "Taller Laboral",
+      "comuna": "Coyhaique",
+      "fundacion": null,
+      "personeria": "Tiene",
+      "origen": "De personas con discapacidad (autogestión) - De familiares o cuidadores - Prestadora de servicios (profesionales / técnicos)",
+      "discapacidades": [
+        "Psicosocial o de salud mental",
+        "Múltiple"
+      ],
+      "campos": [
+        "Mantención / prevención de habilidades."
+      ],
+      "ambito": "Comunal",
+      "comunas": "Coyhaique",
+      "territorio": "Urbano",
+      "socios": 12,
+      "usuarios": 12,
+      "directivaDiscapacidad": "Ninguna",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Mensual",
+      "financiamiento": [
+        "Cuotas de socios/as",
+        "Fondos públicos concursables",
+        "Donaciones privadas",
+        "Actividades propias (rifas, ferias, servicios)"
+      ],
+      "espacio": "Cedido",
+      "espacioAccesible": "Sí",
+      "version": 1,
+      "actualizado": "2026-11-04"
+    },
+    {
+      "id": "19",
+      "nombre": "AGRUPACIÓN CRECER PATAGONIA / Cuidadores Principales",
+      "sigla": "No tiene",
+      "comuna": "Coyhaique",
+      "fundacion": 2024,
+      "personeria": "Tiene",
+      "origen": "Mixta",
+      "discapacidades": [
+        "Múltiple"
+      ],
+      "campos": [
+        "Inserción social de adultos con discapacidad"
+      ],
+      "ambito": "Comunal",
+      "comunas": "Coyhaique",
+      "territorio": "Urbano",
+      "socios": 48,
+      "usuarios": 29,
+      "directivaDiscapacidad": "Ninguna",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Quincenal",
+      "financiamiento": [
+        "Cuotas de socios/as",
+        "Subvenciones municipales",
+        "Donaciones privadas"
+      ],
+      "espacio": "Cedido",
+      "espacioAccesible": "Sí",
+      "version": 2,
+      "actualizado": "2026-11-04"
+    },
+    {
+      "id": "18",
+      "nombre": "Corporación de Rehabilitación Club de Leones Coyhaique CREAS",
+      "sigla": "CREAS",
+      "comuna": "Coyhaique",
+      "fundacion": 2004,
+      "personeria": "Tiene",
+      "origen": "Mixta",
+      "discapacidades": [
+        "Transversal (todas)"
+      ],
+      "campos": [
+        "Rehabilitación",
+        "Defensa y promoción de derechos",
+        "Salud"
+      ],
+      "ambito": "Regional",
+      "comunas": null,
+      "territorio": "Mixto",
+      "socios": 24,
+      "usuarios": null,
+      "directivaDiscapacidad": "Minoría",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Quincenal",
+      "financiamiento": [
+        "Fondos públicos concursables",
+        "Donaciones privadas",
+        "Actividades propias (rifas, ferias, servicios)"
+      ],
+      "espacio": "Arrendado",
+      "espacioAccesible": "Parcialmente",
+      "version": 2,
+      "actualizado": "2026-11-04"
+    },
+    {
+      "id": "34",
+      "nombre": "Agrupación de Padres y amigos de Discapacitados en Puerto Cisnes",
+      "sigla": "APAM",
+      "comuna": "Cisnes",
+      "fundacion": 2018,
+      "personeria": "Tiene",
+      "origen": "De familiares o cuidadores",
+      "discapacidades": [
+        "Transversal (todas)"
+      ],
+      "campos": [
+        "Rehabilitación",
+        "Apoyo a familias y cuidadores"
+      ],
+      "ambito": "Comunal",
+      "comunas": "Cisnes",
+      "territorio": "Mixto",
+      "socios": 4,
+      "usuarios": 10,
+      "directivaDiscapacidad": "Ninguna",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Irregular",
+      "financiamiento": [
+        "Cuotas de socios/as",
+        "Donaciones privadas",
+        "Actividades propias (rifas, ferias, servicios)"
+      ],
+      "espacio": "Cedido",
+      "espacioAccesible": "Parcialmente",
+      "version": 1,
+      "actualizado": "2026-11-04"
+    },
+    {
+      "id": "32",
+      "nombre": "Fundación Sumergi2",
+      "sigla": "Sumergi2",
+      "comuna": "Chile Chico",
+      "fundacion": 2013,
+      "personeria": "Tiene",
+      "origen": "Mixta",
+      "discapacidades": [
+        "Transversal (todas)"
+      ],
+      "campos": [
+        "Deporte y recreación",
+        "Apoyo a familias y cuidadores",
+        "Salud"
+      ],
+      "ambito": "Interregional",
+      "comunas": "Santiago y Puerto Aysén",
+      "territorio": "Mixto",
+      "socios": 70,
+      "usuarios": 35,
+      "directivaDiscapacidad": "Ninguna",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Semanal",
+      "financiamiento": [
+        "Fondos públicos concursables",
+        "Donaciones privadas",
+        "Actividades propias (rifas, ferias, servicios)"
+      ],
+      "espacio": "Cedido",
+      "espacioAccesible": "Sí",
+      "version": 3,
+      "actualizado": "2026-11-04"
+    },
+    {
+      "id": "10",
+      "nombre": "Asociación Asperger Patagonia",
+      "sigla": null,
+      "comuna": "Coyhaique",
+      "fundacion": 2020,
+      "personeria": "Tiene",
+      "origen": "De personas autistas, familia y cuidadores",
+      "discapacidades": [
+        "Psicosocial o de salud mental"
+      ],
+      "campos": [
+        "Rehabilitación",
+        "Educación",
+        "Empleo y formación laboral",
+        "Deporte y recreación",
+        "Cultura y arte",
+        "Defensa y promoción de derechos",
+        "Apoyo a familias y cuidadores",
+        "Salud"
+      ],
+      "ambito": "Regional",
+      "comunas": "Coyhaique, Aysén, Cochrane y O'Higgins",
+      "territorio": "Mixto",
+      "socios": 175,
+      "usuarios": 175,
+      "directivaDiscapacidad": "Minoría",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Mensual",
+      "financiamiento": [
+        "Cuotas de socios/as",
+        "Fondos públicos concursables",
+        "Subvenciones municipales",
+        "Donaciones privadas",
+        "Actividades propias (rifas, ferias, servicios)"
+      ],
+      "espacio": "Sin espacio fijo",
+      "espacioAccesible": "No aplica (sin espacio fijo)",
+      "version": 1,
+      "actualizado": "2026-11-27"
+    },
+    {
+      "id": "28",
+      "nombre": "Agrupación de Discapacidad El Tallito",
+      "sigla": null,
+      "comuna": "Cochrane",
+      "fundacion": 2012,
+      "personeria": "Tiene",
+      "origen": "De personas con discapacidad (autogestión)",
+      "discapacidades": [
+        "Visual",
+        "Auditiva",
+        "Física o motriz",
+        "Intelectual o del desarrollo"
+      ],
+      "campos": [
+        "Rehabilitación",
+        "Educación",
+        "Deporte y recreación",
+        "Cultura y arte",
+        "Defensa y promoción de derechos",
+        "Apoyo a familias y cuidadores",
+        "Salud"
+      ],
+      "ambito": "Comunal",
+      "comunas": "Cochrane",
+      "territorio": "Urbano",
+      "socios": 19,
+      "usuarios": 30,
+      "directivaDiscapacidad": "Mayoría",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Mensual",
+      "financiamiento": [
+        "Cuotas de socios/as",
+        "Fondos públicos concursables",
+        "Donaciones privadas"
+      ],
+      "espacio": "Cedido",
+      "espacioAccesible": "Sí",
+      "version": 1,
+      "actualizado": "2026-11-17"
+    },
+    {
+      "id": "15",
+      "nombre": "Agrupación de Discapacidad y Adulto Mayor Villa Frontera de la Patagonia",
+      "sigla": "ODIFP",
+      "comuna": "Coyhaique",
+      "fundacion": 2015,
+      "personeria": "Tiene",
+      "origen": "De personas con discapacidad (autogestión)",
+      "discapacidades": [
+        "Visual",
+        "Auditiva",
+        "Física o motriz",
+        "Intelectual o del desarrollo"
+      ],
+      "campos": [
+        "Rehabilitación",
+        "Educación",
+        "Empleo y formación laboral",
+        "Deporte y recreación",
+        "Cultura y arte",
+        "Defensa y promoción de derechos",
+        "Apoyo a familias y cuidadores",
+        "Salud"
+      ],
+      "ambito": "Comunal",
+      "comunas": "Coyhaique",
+      "territorio": "Mixto",
+      "socios": 67,
+      "usuarios": 67,
+      "directivaDiscapacidad": "Mayoría",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Mensual",
+      "financiamiento": [
+        "Fondos públicos concursables",
+        "Donaciones privadas",
+        "Actividades propias (rifas, ferias, servicios)"
+      ],
+      "espacio": "Sin espacio fijo",
+      "espacioAccesible": "No aplica (sin espacio fijo)",
+      "version": 1,
+      "actualizado": "2026-11-12"
+    },
+    {
+      "id": "11",
+      "nombre": "Club Social, Cultural y Deportivo Paralímpico Armadillos",
+      "sigla": "Armadillos SR",
+      "comuna": "Coyhaique",
+      "fundacion": 2018,
+      "personeria": "Tiene",
+      "origen": "De personas con discapacidad (autogestión)",
+      "discapacidades": [
+        "Física o motriz",
+        "Intelectual o del desarrollo"
+      ],
+      "campos": [
+        "Deporte y recreación"
+      ],
+      "ambito": "Comunal",
+      "comunas": "Coyhaique",
+      "territorio": "Urbano",
+      "socios": 10,
+      "usuarios": 10,
+      "directivaDiscapacidad": "Mayoría",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Irregular",
+      "financiamiento": [
+        "Donaciones privadas",
+        "Actividades propias (rifas, ferias, servicios)"
+      ],
+      "espacio": "Arrendado",
+      "espacioAccesible": "Sí",
+      "version": 2,
+      "actualizado": "2026-11-04"
+    },
+    {
+      "id": "35",
+      "nombre": "agrupacion de personas con discapacidad familiares y amigos Tortel sin barreras",
+      "sigla": "Tortel sin barreras",
+      "comuna": "Tortel",
+      "fundacion": 2023,
+      "personeria": "Tiene",
+      "origen": "Mixta",
+      "discapacidades": [
+        "Transversal (todas)"
+      ],
+      "campos": [
+        "Rehabilitación",
+        "Educación",
+        "Deporte y recreación",
+        "Defensa y promoción de derechos",
+        "Apoyo a familias y cuidadores",
+        "Talleres"
+      ],
+      "ambito": "Comunal",
+      "comunas": "Tortel",
+      "territorio": "Urbano",
+      "socios": 25,
+      "usuarios": 25,
+      "directivaDiscapacidad": "Ninguna",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Irregular",
+      "financiamiento": [
+        "Cuotas de socios/as",
+        "Fondos públicos concursables",
+        "Donaciones privadas",
+        "Actividades propias (rifas, ferias, servicios)"
+      ],
+      "espacio": "Sin espacio fijo",
+      "espacioAccesible": "No aplica (sin espacio fijo)",
+      "version": 1,
+      "actualizado": "2026-11-04"
+    },
+    {
+      "id": "1",
+      "nombre": "Consejo de la Sociedad Civil del Servicio Nacional de la Discapacidad región de Aysén (Periodo 2024-2027)",
+      "sigla": "COSOC SENADIS",
+      "comuna": "Coyhaique",
+      "fundacion": 2011,
+      "personeria": "No tiene",
+      "origen": "Mixta",
+      "discapacidades": [
+        "Transversal (todas)"
+      ],
+      "campos": [
+        "Defensa y promoción de derechos"
+      ],
+      "ambito": "Regional",
+      "comunas": "Coyhaique",
+      "territorio": "Mixto",
+      "socios": 6,
+      "usuarios": 19,
+      "directivaDiscapacidad": "Mayoría",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Irregular",
+      "financiamiento": [
+        "Sin financiamiento actual"
+      ],
+      "espacio": "Cedido",
+      "espacioAccesible": "Sí",
+      "version": 1,
+      "actualizado": "2026-11-04"
+    },
+    {
+      "id": "7",
+      "nombre": "Comité Tamango",
+      "sigla": null,
+      "comuna": "Coyhaique",
+      "fundacion": 2011,
+      "personeria": "Tiene",
+      "origen": "De personas con discapacidad (autogestión)",
+      "discapacidades": [
+        "Física o motriz",
+        "Intelectual o del desarrollo"
+      ],
+      "campos": [
+        "Acceso a la vivienda, accesibilidad habitacional y convivencia comunitaria"
+      ],
+      "ambito": "Comunal",
+      "comunas": "Coyhaique",
+      "territorio": "Urbano",
+      "socios": 6,
+      "usuarios": 18,
+      "directivaDiscapacidad": "Mayoría",
+      "directiva": null,
+      "reuniones": "Irregular",
+      "financiamiento": [
+        "Cuotas de socios/as"
+      ],
+      "espacio": "Sin espacio fijo",
+      "espacioAccesible": "No aplica (sin espacio fijo)",
+      "version": 1,
+      "actualizado": "2026-11-04"
+    },
+    {
+      "id": "4",
+      "nombre": "Agrupación de Ciegos de la Patagonia ACIPA",
+      "sigla": "ACIPA",
+      "comuna": "Coyhaique",
+      "fundacion": 1998,
+      "personeria": "Tiene",
+      "origen": "De personas con discapacidad (autogestión)",
+      "discapacidades": [
+        "Visual"
+      ],
+      "campos": [
+        "Rehabilitación",
+        "Educación",
+        "Defensa y promoción de derechos"
+      ],
+      "ambito": "Comunal",
+      "comunas": "Coyhaique",
+      "territorio": "Urbano",
+      "socios": 15,
+      "usuarios": 20,
+      "directivaDiscapacidad": "Mayoría",
+      "directiva": "Honoraria (sin remuneración)",
+      "reuniones": "Mensual",
+      "financiamiento": [
+        "Cuotas de socios/as",
+        "Fondos públicos concursables"
+      ],
+      "espacio": "Arrendado",
+      "espacioAccesible": null,
+      "version": 1,
+      "actualizado": "2026-11-04"
+    }
+  ]
 }
